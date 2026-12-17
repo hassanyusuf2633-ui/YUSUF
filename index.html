@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMART CALCULATOR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="calculator-engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <main class="app-shell">
+    <section class="calculator-card" aria-label="Smart Calculator">
+      <!-- Top Header with Logo & Quick Controls -->
+      <header class="calc-header">
+        <div class="brand" aria-label="SMART CALCULATOR">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="smartCalcLogoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38BDF8" />
+                  <stop offset="50%" stop-color="#6366F1" />
+                  <stop offset="100%" stop-color="#A855F7" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="32" height="32" rx="10" fill="url(#smartCalcLogoGrad)" />
+              <rect x="7.5" y="7.5" width="21" height="7" rx="2.5" fill="rgba(255,255,255,0.92)" />
+              <circle cx="10.5" cy="20" r="2.2" fill="rgba(255,255,255,0.92)" />
+              <circle cx="18" cy="20" r="2.2" fill="rgba(255,255,255,0.92)" />
+              <circle cx="10.5" cy="26.5" r="2.2" fill="rgba(255,255,255,0.92)" />
+              <circle cx="18" cy="26.5" r="2.2" fill="rgba(255,255,255,0.92)" />
+              <rect x="23.3" y="17.8" width="4.4" height="10.9" rx="2.2" fill="#FFFFFF" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">SMART CALCULATOR</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="scientificToggle"
+            class="icon-pill-btn"
+            aria-pressed="false"
+            aria-label="Toggle Scientific Mode"
+            title="Scientific Mode (S)"
+          >
+            <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 18h4l3-12h7" />
+              <path d="M14 11l5 7" />
+              <path d="M19 11l-5 7" />
+            </svg>
+            <span class="pill-label">Sci</span>
+          </button>
+
+          <button
+            type="button"
+            id="historyToggle"
+            class="icon-btn"
+            aria-expanded="false"
+            aria-controls="historyPanel"
+            aria-label="Toggle Calculation History"
+            title="Calculation History (H)"
+          >
+            <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            <span id="historyBadge" class="history-badge hidden">0</span>
+          </button>
+
+          <button
+            type="button"
+            id="themeToggle"
+            class="icon-btn"
+            aria-label="Switch to Light Mode"
+            title="Toggle Dark / Light Mode (T)"
+          >
+            <svg class="btn-svg icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg class="btn-svg icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Display Screen -->
+      <section class="display-screen" aria-live="polite" aria-label="Calculator Display">
+        <div class="display-meta">
+          <div class="display-badges">
+            <button
+              type="button"
+              id="angleToggle"
+              class="angle-badge"
+              aria-label="Toggle Angle Unit (Degrees or Radians)"
+              title="Click to switch DEG / RAD"
+            >
+              DEG
+            </button>
+            <span id="sciIndicator" class="mode-badge hidden">SCIENTIFIC</span>
+          </div>
+          <button
+            type="button"
+            id="copyResultBtn"
+            class="copy-btn"
+            aria-label="Copy result"
+            title="Copy result to clipboard"
+          >
+            Copy
+          </button>
+        </div>
+
+        <div id="expressionDisplay" class="expression-line" title="Current Expression"></div>
+        <div id="resultDisplay" class="result-line" data-state="idle">0</div>
+      </section>
+
+      <!-- Collapsible Scientific Keypad -->
+      <section id="scientificPanel" class="scientific-panel" aria-label="Scientific Functions" aria-hidden="true">
+        <div class="scientific-grid">
+          <button type="button" class="calc-btn btn-sci" data-action="func" data-value="sin(" data-key="sin">sin</button>
+          <button type="button" class="calc-btn btn-sci" data-action="func" data-value="cos(" data-key="cos">cos</button>
+          <button type="button" class="calc-btn btn-sci" data-action="func" data-value="tan(" data-key="tan">tan</button>
+          <button type="button" class="calc-btn btn-sci" data-action="func" data-value="√(" data-key="r" aria-label="Square root">√</button>
+          <button type="button" class="calc-btn btn-sci" data-action="square" data-value="²" aria-label="Square">x²</button>
+
+          <button type="button" class="calc-btn btn-sci" data-action="paren" data-value="(" data-key="(">(</button>
+          <button type="button" class="calc-btn btn-sci" data-action="paren" data-value=")" data-key=")">)</button>
+          <button type="button" class="calc-btn btn-sci" data-action="const" data-value="π" data-key="p" aria-label="Pi">π</button>
+          <button type="button" class="calc-btn btn-sci" data-action="const" data-value="e" aria-label="Euler's number">e</button>
+          <button type="button" class="calc-btn btn-sci" data-action="operator" data-value="^" data-key="^" aria-label="Power">xʸ</button>
+        </div>
+      </section>
+
+      <!-- Main Keypad Grid -->
+      <section class="keypad-grid" aria-label="Calculator Keypad">
+        <!-- Row 1 -->
+        <button type="button" class="calc-btn btn-util btn-clear" data-action="clear" data-key="Escape" aria-label="Clear All">AC</button>
+        <button type="button" class="calc-btn btn-util" data-action="delete" data-key="Backspace" aria-label="Delete">DEL</button>
+        <button type="button" class="calc-btn btn-util" data-action="percent" data-value="%" data-key="%" aria-label="Percentage">%</button>
+        <button type="button" class="calc-btn btn-op" data-action="operator" data-value="÷" data-key="/" aria-label="Divide">÷</button>
+
+        <!-- Row 2 -->
+        <button type="button" class="calc-btn btn-num" data-action="digit" data-value="7" data-key="7">7</button>
+        <button type="button" class="calc-btn btn-num" data-action="digit" data-value="8" data-key="8">8</button>
+        <button type="button" class="calc-btn btn-num" data-action="digit" data-value="9" data-key="9">9</button>
+        <button type="button" class="calc-btn btn-op" data-action="operator" data-value="×" data-key="*" aria-label="Multiply">×</button>
+
+        <!-- Row 3 -->
+        <button type="button" class="calc-btn btn-num" data-action="digit" data-value="4" data-key="4">4</button>
+        <button type="button" class="calc-btn btn-num" data-action="digit" data-value="5" data-key="5">5</button>
+        <button type="button" class="calc-btn btn-num" data-action="digit" data-value="6" data-key="6">6</button>
+        <button type="button" class="calc-btn btn-op" data-action="operator" data-value="-" data-key="-" aria-label="Subtract">−</button>
+
+        <!-- Row 4 -->
+        <button type="button" class="calc-btn btn-num" data-action="digit" data-value="1" data-key="1">1</button>
+        <button type="button" class="calc-btn btn-num" data-action="digit" data-value="2" data-key="2">2</button>
+        <button type="button" class="calc-btn btn-num" data-action="digit" data-value="3" data-key="3">3</button>
+        <button type="button" class="calc-btn btn-op" data-action="operator" data-value="+" data-key="+" aria-label="Add">+</button>
+
+        <!-- Row 5 -->
+        <button type="button" class="calc-btn btn-num" data-action="sign" aria-label="Toggle Positive or Negative">+/−</button>
+        <button type="button" class="calc-btn btn-num" data-action="digit" data-value="0" data-key="0">0</button>
+        <button type="button" class="calc-btn btn-num" data-action="decimal" data-value="." data-key="." aria-label="Decimal Point">.</button>
+        <button type="button" class="calc-btn btn-equals" data-action="equals" data-key="Enter" aria-label="Equals">=</button>
+      </section>
+
+      <footer class="calc-footer">
+        <span class="kbd-hint">Keyboard supported · Press <kbd>Esc</kbd> to clear</span>
+      </footer>
+    </section>
+
+    <!-- Calculation History Drawer / Side Panel -->
+    <aside id="historyPanel" class="history-panel" aria-label="Calculation History" aria-hidden="true">
+      <div class="history-header">
+        <div class="history-title-wrap">
+          <h2 class="history-title">History</h2>
+          <span id="historyCountLabel" class="history-count">0 items</span>
+        </div>
+        <div class="history-header-actions">
+          <button type="button" id="clearHistoryBtn" class="clear-history-btn" aria-label="Clear History">Clear</button>
+          <button type="button" id="closeHistoryBtn" class="icon-btn history-close-btn" aria-label="Close History">
+            <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="historyList" class="history-list" role="list">
+        <div class="history-empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+          <p>No calculations yet</p>
+          <span>Your recent equations will appear here.</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div id="historyBackdrop" class="history-backdrop" aria-hidden="true"></div>
+</body>
+</html>
